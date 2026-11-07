@@ -1,7 +1,7 @@
-diff -rupN --no-dereference zlib-1.3.2/CMakeLists.txt zlib-1.3.2-new/CMakeLists.txt
---- zlib-1.3.2/CMakeLists.txt	2026-02-17 13:47:06.000000000 +0100
-+++ zlib-1.3.2-new/CMakeLists.txt	2026-03-01 12:11:10.764932803 +0100
-@@ -149,7 +149,7 @@ set(ZLIB_SRCS
+diff -rupN zlib-1.4/CMakeLists.txt zlib-1.4-new/CMakeLists.txt
+--- zlib-1.4/CMakeLists.txt	2026-11-05 05:32:10.000000000 +0100
++++ zlib-1.4-new/CMakeLists.txt	2026-11-07 14:08:27.889369271 +0100
+@@ -233,7 +233,7 @@ set(ZLIB_SRCS
      uncompr.c
      zutil.c)
  
@@ -10,14 +10,19 @@ diff -rupN --no-dereference zlib-1.3.2/CMakeLists.txt zlib-1.3.2-new/CMakeLists.
      set(zlib_static_suffix "s")
      set(CMAKE_DEBUG_POSTFIX "d")
  endif(WIN32)
-@@ -184,6 +184,10 @@ if(ZLIB_BUILD_SHARED)
-         PROPERTIES DEFINE_SYMBOL ZLIB_DLL
-                    EXPORT_NAME ZLIB
-                    OUTPUT_NAME z)
-+   if(MINGW)
-+     set_target_properties(zlib PROPERTIES PREFIX "")
-+     set_target_properties(zlib PROPERTIES RUNTIME_OUTPUT_NAME "zlib1")
-+   endif()
+@@ -278,9 +278,13 @@ if(ZLIB_BUILD_SHARED)
+ 
+     if(MSVC)
+         set_target_properties(zlib PROPERTIES OUTPUT_NAME libz)
+-    else(MSVC)
++    elseif(MINGW)
++      set_target_properties(zlib PROPERTIES PREFIX "")
++      set_target_properties(zlib PROPERTIES ARCHIVE_OUTPUT_NAME "z")
++      set_target_properties(zlib PROPERTIES RUNTIME_OUTPUT_NAME "zlib1")
++    else()
+         set_target_properties(zlib PROPERTIES OUTPUT_NAME z)
+-    endif(MSVC)
++    endif()
+ 
      if(UNIX
          AND NOT APPLE
-         AND NOT (CMAKE_SYSTEM_NAME STREQUAL AIX)
